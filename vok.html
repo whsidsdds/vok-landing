@@ -13,7 +13,7 @@
   font-family:'Inter', sans-serif;
 }
 body{
-  background:#000;
+  background:#0a0a0a;
   color:#fff;
   overflow-x:hidden;
 }
@@ -30,7 +30,7 @@ section{
 h1{
   font-size: clamp(40px,6vw,80px);
   font-weight:900;
-  letter-spacing:-2px;
+  letter-spacing:-1px;
   line-height:1.1;
   background: linear-gradient(180deg,#fff,#888);
   -webkit-background-clip:text;
@@ -42,10 +42,10 @@ h2{
   font-weight:800;
 }
 p{
-  max-width:800px;
+  max-width:900px;
   font-size:18px;
   line-height:1.7;
-  color:#aaa;
+  color:#ccc;
   margin-top:20px;
 }
 nav{
@@ -55,41 +55,46 @@ nav{
   padding:20px 40px;
   display:flex;
   justify-content:space-between;
-  backdrop-filter: blur(12px);
-  background:rgba(0,0,0,0.5);
+  backdrop-filter: blur(15px);
+  background:rgba(0,0,0,0.6);
   z-index:100;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
 }
 .logo{
   font-weight:900;
-  font-size:22px;
+  font-size:24px;
   letter-spacing:2px;
 }
 nav button{
   padding:10px 20px;
-  background:white;
+  background:#1a73e8;
   border:none;
   border-radius:30px;
   font-weight:600;
   cursor:pointer;
+  color:white;
   transition:0.3s;
+  box-shadow:0 4px 10px rgba(26,115,232,0.3);
 }
 nav button:hover{
   transform:scale(1.05);
+  box-shadow:0 8px 20px rgba(26,115,232,0.5);
 }
 .cta{
   margin-top:40px;
   padding:16px 40px;
   border-radius:40px;
   border:1px solid #333;
-  background:white;
-  color:black;
+  background:#1a73e8;
+  color:white;
   font-weight:700;
   cursor:pointer;
   transition:0.4s;
+  box-shadow:0 6px 15px rgba(26,115,232,0.4);
 }
 .cta:hover{
-  background:#ddd;
   transform:translateY(-3px);
+  box-shadow:0 12px 25px rgba(26,115,232,0.6);
 }
 .fade{
   opacity:0;
@@ -104,15 +109,29 @@ nav button:hover{
   position:absolute;
   width:600px;
   height:600px;
-  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
-  filter:blur(120px);
+  background: radial-gradient(circle, rgba(26,115,232,0.2), transparent 70%);
+  filter:blur(140px);
   z-index:-1;
 }
 .footer{
   padding:40px;
   text-align:center;
-  color:#666;
+  color:#888;
   font-size:14px;
+}
+.lang-switch{
+  margin-left:20px;
+  padding:6px 12px;
+  border-radius:20px;
+  border:none;
+  background:#fff;
+  color:#000;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+.lang-switch:hover{
+  background:#ddd;
 }
 </style>
 </head>
@@ -120,72 +139,65 @@ nav button:hover{
 
 <nav>
   <div class="logo">VOK</div>
-  <button>Télécharger</button>
+  <div>
+    <button class="lang-switch" onclick="changeLang('fr')">FR</button>
+    <button class="lang-switch" onclick="changeLang('en')">EN</button>
+    <button class="lang-switch" onclick="changeLang('es')">ES</button>
+    <button onclick="downloadClick()">Télécharger</button>
+  </div>
 </nav>
 
 <div class="glow" style="top:-200px;"></div>
 
 <section>
-  <h1>Votre liberté, votre vie privée.</h1>
-  <p class="fade">
+  <h1 class="fade" data-text-fr="Votre liberté, votre vie privée." data-text-en="Your freedom, your privacy." data-text-es="Tu libertad, tu privacidad.">Votre liberté, votre vie privée.</h1>
+  <p class="fade" data-text-fr="VOK est une application de messagerie privée, conçue pour protéger vos données et votre liberté d’expression. Dès l’installation, votre compte est associé à votre téléphone et protégé par un code unique. Personne ne peut se connecter à votre compte sans vous." data-text-en="VOK is a private messaging app designed to protect your data and freedom of speech. Your account is tied to your phone with a unique code." data-text-es="VOK es una aplicación de mensajería privada diseñada para proteger tus datos y libertad de expresión. Tu cuenta está vinculada a tu teléfono con un código único.">
     VOK est une application de messagerie privée, conçue pour protéger vos données et votre liberté d’expression.
-    Dès l’installation, votre compte est associé à votre téléphone et protégé par un code unique. Personne ne peut se connecter à votre compte sans vous.
   </p>
-  <button class="cta fade">Disponible sur App Store & Google Play</button>
+  <button class="cta fade" onclick="downloadClick()">Bientôt disponible</button>
 </section>
 
 <section>
-  <h2 class="fade">Sécurité totale de vos données</h2>
-  <p class="fade">
+  <h2 class="fade" data-text-fr="Sécurité totale de vos données" data-text-en="Total data security" data-text-es="Seguridad total de tus datos">Sécurité totale de vos données</h2>
+  <p class="fade" data-text-fr="Tous les messages sont cryptés de bout en bout. Personne, ni VOK, ni aucune autre entité, n’a accès à vos conversations. Vos données ne sont jamais vendues et ne sont jamais utilisées pour du profilage publicitaire." data-text-en="All messages are end-to-end encrypted. No one, not VOK or anyone else, can access your conversations. Your data is never sold or used for advertising profiling." data-text-es="Todos los mensajes están cifrados de extremo a extremo. Nadie, ni VOK ni nadie más, puede acceder a tus conversaciones. Tus datos nunca se venden ni se usan para publicidad.">
     Tous les messages sont cryptés de bout en bout. Personne, ni VOK, ni aucune autre entité, n’a accès à vos conversations.
-    Vos données ne sont jamais vendues et ne sont jamais utilisées pour du profilage publicitaire.
   </p>
 </section>
 
 <section>
-  <h2 class="fade">Ajoutez vos amis en toute sécurité</h2>
-  <p class="fade">
-    Chaque utilisateur reçoit un code unique pour ajouter des amis et discuter. Aucun email ni numéro n’est nécessaire. Vous restez maître de vos contacts.
+  <h2 class="fade" data-text-fr="Ajoutez vos amis en toute sécurité" data-text-en="Add your friends safely" data-text-es="Agrega a tus amigos de manera segura">Ajoutez vos amis en toute sécurité</h2>
+  <p class="fade" data-text-fr="Chaque utilisateur reçoit un code unique pour ajouter des amis et discuter. Aucun email ni numéro n’est nécessaire. Vous restez maître de vos contacts." data-text-en="Each user gets a unique code to add friends and chat. No email or phone number is needed. You control your contacts." data-text-es="Cada usuario recibe un código único para agregar amigos y chatear. No se necesita email ni teléfono. Tú controlas tus contactos.">
+    Chaque utilisateur reçoit un code unique pour ajouter des amis et discuter.
   </p>
 </section>
 
 <section>
-  <h2 class="fade">Groupes thématiques à l’installation</h2>
-  <p class="fade">
-    Lors de l’installation, vous pouvez rejoindre des groupes thématiques selon vos intérêts : politique, science, discussions sur les complots, technologie et bien plus.
-    Vous avez le **choix de participer ou non**. La liberté de rejoindre ou rester en retrait est respectée.
+  <h2 class="fade" data-text-fr="Groupes thématiques à l’installation" data-text-en="Thematic groups on installation" data-text-es="Grupos temáticos al instalar">Groupes thématiques à l’installation</h2>
+  <p class="fade" data-text-fr="Lors de l’installation, vous pouvez rejoindre des groupes thématiques selon vos intérêts : politique, science, discussions sur les complots, technologie et bien plus. Vous avez le choix de participer ou non." data-text-en="When installing, you can join thematic groups: politics, science, conspiracies, tech, and more. You choose to participate or not." data-text-es="Al instalar, puedes unirte a grupos temáticos: política, ciencia, conspiraciones, tecnología y más. Tú decides participar o no.">
+    Lors de l’installation, vous pouvez rejoindre des groupes thématiques selon vos intérêts.
   </p>
 </section>
 
 <section>
-  <h2 class="fade">Liberté d’expression totale</h2>
-  <p class="fade">
+  <h2 class="fade" data-text-fr="Liberté d’expression totale" data-text-en="Total freedom of speech" data-text-es="Libertad de expresión total">Liberté d’expression totale</h2>
+  <p class="fade" data-text-fr="Parlez de ce que vous voulez avec qui vous voulez. Aucune censure, aucun suivi, aucune restriction. Vos opinions restent privées et vos échanges confidentiels." data-text-en="Speak freely with anyone, about anything. No censorship, no tracking, no restriction. Your opinions and chats remain private." data-text-es="Habla libremente con quien quieras, sobre lo que quieras. Sin censura, sin seguimiento, sin restricciones. Tus opiniones y chats permanecen privados.">
     Parlez de ce que vous voulez avec qui vous voulez.
-    Aucune censure, aucun suivi, aucune restriction.
-    Vos opinions restent privées et vos échanges confidentiels.
   </p>
 </section>
 
 <section>
-  <h2 class="fade">Pourquoi uniquement sur App Store & Google Play ?</h2>
-  <p class="fade">
-    Pour garantir la sécurité et la fiabilité. Les stores officiels vérifient chaque mise à jour, protègent contre les malwares et assurent que chaque version de VOK est stable et sécurisée.
+  <h2 class="fade" data-text-fr="Pourquoi uniquement sur App Store & Google Play ?" data-text-en="Why only on App Store & Google Play?" data-text-es="¿Por qué solo en App Store y Google Play?">Pourquoi uniquement sur App Store & Google Play ?</h2>
+  <p class="fade" data-text-fr="Pour garantir la sécurité et la fiabilité. Les stores officiels vérifient chaque mise à jour, protègent contre les malwares et assurent que chaque version de VOK est stable et sécurisée." data-text-en="To ensure security and reliability. Official stores verify each update, protect against malware, and make sure every VOK version is stable and secure." data-text-es="Para garantizar seguridad y confiabilidad. Las tiendas oficiales verifican cada actualización, protegen contra malware y aseguran que cada versión de VOK sea estable y segura.">
+    Pour garantir la sécurité et la fiabilité.
   </p>
 </section>
 
-<section>
-  <h2 class="fade">Développée par un jeune passionné</h2>
-  <p class="fade">
-    VOK a été créé par un développeur de 16 ans, motivé par la protection de la vie privée et la liberté d’expression.
-    Une vision simple : vos données vous appartiennent.
-  </p>
-</section>
-
-<div class="footer">
+<div class="footer fade">
   © 2026 VOK — Private by Design. Disponible uniquement sur App Store et Google Play.
 </div>
 
 <script>
+// Animation fade scroll
 const fades = document.querySelectorAll('.fade');
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -195,7 +207,22 @@ const observer = new IntersectionObserver(entries => {
   });
 },{threshold:0.2});
 fades.forEach(el => observer.observe(el));
+
+// Bouton télécharger
+function downloadClick(){
+  alert("Disponible sous peu sur App Store & Google Play !");
+}
+
+// Traduction simple
+function changeLang(lang){
+  document.querySelectorAll('[data-text-fr]').forEach(el=>{
+    if(lang==='fr') el.innerText=el.getAttribute('data-text-fr');
+    if(lang==='en') el.innerText=el.getAttribute('data-text-en');
+    if(lang==='es') el.innerText=el.getAttribute('data-text-es');
+  });
+}
 </script>
 
 </body>
 </html>
+
