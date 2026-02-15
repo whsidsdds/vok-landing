@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOK — Private by Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+}
+body{
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:80px 20px;
+  text-align:center;
+  position:relative;
+}
+h1{
+  font-size: clamp(40px,6vw,80px);
+  font-weight:900;
+  letter-spacing:-2px;
+  line-height:1.1;
+  background: linear-gradient(180deg,#fff,#888);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+h2{
+  font-size: clamp(28px,4vw,48px);
+  margin-bottom:20px;
+  font-weight:800;
+}
+p{
+  max-width:800px;
+  font-size:18px;
+  line-height:1.7;
+  color:#aaa;
+  margin-top:20px;
+}
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  backdrop-filter: blur(12px);
+  background:rgba(0,0,0,0.5);
+  z-index:100;
+}
+.logo{
+  font-weight:900;
+  font-size:22px;
+  letter-spacing:2px;
+}
+nav button{
+  padding:10px 20px;
+  background:white;
+  border:none;
+  border-radius:30px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+nav button:hover{
+  transform:scale(1.05);
+}
+.cta{
+  margin-top:40px;
+  padding:16px 40px;
+  border-radius:40px;
+  border:1px solid #333;
+  background:white;
+  color:black;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.4s;
+}
+.cta:hover{
+  background:#ddd;
+  transform:translateY(-3px);
+}
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.glow{
+  position:absolute;
+  width:600px;
+  height:600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+  filter:blur(120px);
+  z-index:-1;
+}
+.footer{
+  padding:40px;
+  text-align:center;
+  color:#666;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VOK</div>
+  <button>Télécharger</button>
+</nav>
+
+<div class="glow" style="top:-200px;"></div>
+
+<section>
+  <h1>Votre liberté, votre vie privée.</h1>
+  <p class="fade">
+    VOK est une application de messagerie privée, conçue pour protéger vos données et votre liberté d’expression.
+    Dès l’installation, votre compte est associé à votre téléphone et protégé par un code unique. Personne ne peut se connecter à votre compte sans vous.
+  </p>
+  <button class="cta fade">Disponible sur App Store & Google Play</button>
+</section>
+
+<section>
+  <h2 class="fade">Sécurité totale de vos données</h2>
+  <p class="fade">
+    Tous les messages sont cryptés de bout en bout. Personne, ni VOK, ni aucune autre entité, n’a accès à vos conversations.
+    Vos données ne sont jamais vendues et ne sont jamais utilisées pour du profilage publicitaire.
+  </p>
+</section>
+
+<section>
+  <h2 class="fade">Ajoutez vos amis en toute sécurité</h2>
+  <p class="fade">
+    Chaque utilisateur reçoit un code unique pour ajouter des amis et discuter. Aucun email ni numéro n’est nécessaire. Vous restez maître de vos contacts.
+  </p>
+</section>
+
+<section>
+  <h2 class="fade">Groupes thématiques à l’installation</h2>
+  <p class="fade">
+    Lors de l’installation, vous pouvez rejoindre des groupes thématiques selon vos intérêts : politique, science, discussions sur les complots, technologie et bien plus.
+    Vous avez le **choix de participer ou non**. La liberté de rejoindre ou rester en retrait est respectée.
+  </p>
+</section>
+
+<section>
+  <h2 class="fade">Liberté d’expression totale</h2>
+  <p class="fade">
+    Parlez de ce que vous voulez avec qui vous voulez.
+    Aucune censure, aucun suivi, aucune restriction.
+    Vos opinions restent privées et vos échanges confidentiels.
+  </p>
+</section>
+
+<section>
+  <h2 class="fade">Pourquoi uniquement sur App Store & Google Play ?</h2>
+  <p class="fade">
+    Pour garantir la sécurité et la fiabilité. Les stores officiels vérifient chaque mise à jour, protègent contre les malwares et assurent que chaque version de VOK est stable et sécurisée.
+  </p>
+</section>
+
+<section>
+  <h2 class="fade">Développée par un jeune passionné</h2>
+  <p class="fade">
+    VOK a été créé par un développeur de 16 ans, motivé par la protection de la vie privée et la liberté d’expression.
+    Une vision simple : vos données vous appartiennent.
+  </p>
+</section>
+
+<div class="footer">
+  © 2026 VOK — Private by Design. Disponible uniquement sur App Store et Google Play.
+</div>
+
+<script>
+const fades = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+fades.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
